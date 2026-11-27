@@ -151,7 +151,7 @@ void main(){
     };
 
     // object rest in photo pixels (1536 x 1024)
-    const REST = { x: 760, y: 588, unit: 118 };
+    const REST = { x: 773.5, y: 788, unit: 84 };
     const order = [1, 0, 2];
     const st = { shape: 1, last: 0, user: false };
     const W = [0, 1, 0];
