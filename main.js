@@ -34,7 +34,7 @@ new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { gi
 $$('.fx').forEach(h => { h.innerHTML = h.innerHTML.split(/(<br>)/).map(part => part === '<br>' ? part : part.split(' ').filter(Boolean).map(w => `<span>${w}</span>`).join(' ')).join('') });
 const fxs = $$('.fx');
 function fill() { fxs.forEach(h => { const r = h.getBoundingClientRect(), p = Math.min(1, Math.max(0, (innerHeight * .9 - r.top) / (innerHeight * .45))); const ws = $$('span', h), n = Math.round(p * ws.length); ws.forEach((w, i) => w.classList.toggle('on', i < n)) }) }
-addEventListener('scroll', fill, { passive: true }); fill();
+let fQ = 0; addEventListener('scroll', () => { if (!fQ) fQ = requestAnimationFrame(() => { fQ = 0; fill() }) }, { passive: true }); fill();
 
 /* donut + rows */
 const parts = [['Bills and rent', '$1,733 · PAID AUTOMATICALLY ON TIME', 45, '#36ECDE'], ['Savings pots', '$1,155 · LISBON, RAINY DAY, NEW LAPTOP', 30, '#E6E9EC'], ['Everyday spending', '$770 · COFFEE, GROCERIES, NIGHTS OUT', 20, '#9fe3ff'], ['Investing', '$192 · ROUND UPS, SET AND FORGET', 5, '#5a7a99']];
@@ -50,11 +50,11 @@ new IntersectionObserver((es, o) => es.forEach(e => { if (!e.isIntersecting) ret
 
 /* modals */
 const ov = $('#ov'), mod = $('#mod');
-function open(html) { mod.innerHTML = `<button class="x" aria-label="Close">✕</button>` + html; ov.classList.add('open'); document.body.style.overflow = 'hidden'; $('.x', mod).onclick = close; const go = $('[data-go]', mod); if (go) go.onclick = () => { close(); menu.classList.remove('open'); document.querySelector(go.dataset.go).scrollIntoView({ behavior: 'smooth' }) } }
-function close() { ov.classList.remove('open'); document.body.style.overflow = '' }
+function open(html) { mod.innerHTML = `<button class="x" aria-label="Close">✕</button>` + html; ov.classList.add('open'); document.body.style.overflow = 'hidden'; window.__lenis&&window.__lenis.stop(); $('.x', mod).onclick = close; const go = $('[data-go]', mod); if (go) go.onclick = () => { close(); menu.classList.remove('open'); document.querySelector(go.dataset.go).scrollIntoView({ behavior: 'smooth' }) } }
+function close() { ov.classList.remove('open'); document.body.style.overflow = ''; window.__lenis&&window.__lenis.start(); }
 ov.onclick = e => { if (e.target === ov) close() }; addEventListener('keydown', e => e.key === 'Escape' && close());
 document.addEventListener('click', e => {
- if (e.target.closest('[data-app]')) { menu.classList.remove('open'); open(`<span class="eb">Get Monet</span><h3>Almost in your pocket.</h3><p>Monet is a concept money app, so there is nothing to download just yet. Take the tour to see how getting started would work, step by step.</p><button class="btn btn-k" data-go="#start">See the four steps</button>`) }
+ if (e.target.closest('[data-app]')) { menu.classList.remove('open'); open(`<span class="eb">Get Monet</span><h3>Download Monet.</h3><p>Available on iPhone and Android.</p><div class="stores"><span class="store"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 4.9c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg><span><small>Download on the</small>App Store</span><em>Coming soon</em></span><span class="store"><svg viewBox="0 0 24 24"><path fill="#36ECDE" d="M3.6 2.3 13.4 12l-9.8 9.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1z"/><path fill="#E6E9EC" d="m16.8 8.6-3.4 3.4-9.8-9.7c.2-.1.5-.1.8 0z"/><path fill="#9fe3ff" d="m16.8 15.4-12.4 7c-.3.1-.6.1-.8 0l9.8-9.7z"/><path fill="#5a7a99" d="m20.6 10.7-3.8-2.1-3.4 3.4 3.4 3.4 3.8-2.1c1-.6 1-2 0-2.6z"/></svg><span><small>Get it on</small>Google Play</span><em>Coming soon</em></span></div>`) }
  if (e.target.closest('[data-story]')) { menu.classList.remove('open'); open(`<span class="eb">Our story</span><h3>Money should feel calm.</h3><p>Monet started with a simple frustration: money apps that shout. Red badges, upsells, offers you never asked for.</p><p>We wanted the opposite. An account that tells you exactly what happened, sorts your pay the moment it lands, and stays quiet the rest of the time.</p><button class="btn btn-k" data-go="#money">See how it sorts your money</button>`) }
 });
 })();

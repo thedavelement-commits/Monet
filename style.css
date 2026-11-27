@@ -243,3 +243,16 @@ h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.035em}
 .od{font-variant-numeric:tabular-nums}.od .col i{text-align:center}
 .rows .pc{display:flex;flex:none;white-space:nowrap}
 @media (max-width:600px){.stage{height:430px}.mcard{top:140px}.sticker{top:330px;left:8px}.sticker.s2{top:96px;right:8px}}
+html.lenis,html.lenis body{height:auto}
+html.lenis{scroll-behavior:auto}
+.lenis.lenis-stopped{overflow:clip}
+.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
+.stores{display:grid;gap:10px}
+.store{display:flex;align-items:center;gap:14px;background:var(--ink);color:var(--gray);border-radius:16px;padding:12px 16px;border:2px solid var(--ink)}
+.store svg{width:28px;height:28px;flex:none}
+.store>span{display:flex;flex-direction:column;font-weight:800;font-size:20px;line-height:1.1;letter-spacing:-.02em}
+.store small{font-family:var(--mono);font-weight:400;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;opacity:.7}
+.store em{margin-left:auto;font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;background:var(--mint);color:var(--ink);padding:5px 10px;border-radius:99px;white-space:nowrap}
+.mq .row,.glow,.mcard,.sticker{will-change:transform}
+.mcard:before{will-change:transform}
+.store>span{white-space:nowrap}.store em{font-size:10px;padding:4px 8px}@media (max-width:400px){.store{padding:12px;gap:10px}.store>span{font-size:18px}}
