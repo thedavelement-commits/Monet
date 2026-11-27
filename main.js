@@ -42,8 +42,8 @@
     };
     window.__heroRect = (W, H) => {
       const a = W / H; let h, y;
-      if (a < .9) { h = Math.max(H * .74, W / 1.5 * 1.55); y = H - h * .97; y = Math.min(y, H * .28); }
-      else { h = Math.max(H * 1.02, W / 1.5 * .8); y = H * .13; }
+      if (a < .9) { h = Math.max(W * 1.75, H * .62); y = H * .74 - h * .655; }
+      else { h = Math.max(H * 1.02, W / 1.5); y = H * .12; }
       const w = h * 1.5; return { x: (W - w) / 2, y, w, h };
     };
     place(); new ResizeObserver(place).observe(hero);

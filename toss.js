@@ -8,6 +8,8 @@
     mint: { bg: '#36ECDE', ink: '#00203F' },
     frost: { bg: 'rgba(255,255,255,.2)', ink: '#fff', frost: 1 },
     navy: { bg: 'linear-gradient(135deg,#0b3a66,#00203F 60%,#00152a)', ink: '#fff' },
+    pink: { bg: 'linear-gradient(135deg,#FFA8D6,#FF8CC6 55%,#F06BB0)', ink: '#00203F' },
+    cobalt: { bg: 'linear-gradient(135deg,#5C79FF,#2B4CFF 55%,#1A2BB8)', ink: '#fff' },
     photo: { bg: '#222', ink: '#fff' },
   };
   const CL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8.5 7.5a6 6 0 0 1 0 9"/><path d="M12 5a9.5 9.5 0 0 1 0 14"/><path d="M15.5 2.8a13 13 0 0 1 0 18.4"/></svg>';

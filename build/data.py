@@ -2,7 +2,7 @@ HOLDER = 'Zara Bello'
 
 TILES = [
     ('01', 'Spend', 'A glass card that works in 180 countries, with an alert the second you tap.', 'card',
-     dict(deep='#00203F', light='#A9C4E8', left='#36ECDE', right='#FFCB47')),
+     dict(deep='#1A2BB8', light='#CFC8FF', left='#36ECDE', right='#FF8CC6')),
     ('02', 'Save', 'Round ups slip into pots that fill themselves while you sleep.', 'coin',
      dict(deep='#B8362A', light='#FFD2C9', left='#FFCB47', right='#36ECDE')),
     ('03', 'Grow', 'Spare change flows into funds that move with you, from $1.', 'drop',
@@ -15,15 +15,15 @@ CARDS = [
     dict(finish='photo', image='/img/member-1.jpg', digits='8834'),
     dict(finish='mint', digits='5521'),
     dict(finish='photo', image='/img/member-2.jpg', digits='3096'),
-    dict(finish='frost', digits='7712'),
+    dict(finish='pink', digits='7712'),
     dict(finish='photo', image='/img/note-5.jpg', digits='2640'),
-    dict(finish='navy', digits='9158'),
+    dict(finish='cobalt', digits='9158'),
 ]
 
 POTS = [
     dict(name='Japan trip', note='Cherry blossom, by April', saved=1240, goal=3000, color='#FF7A6B'),
     dict(name='New laptop', note='For the studio, not games', saved=620, goal=1800, color='#36ECDE'),
-    dict(name='Rainy day', note='Six months, untouched', saved=4150, goal=6000, color='#FFCB47'),
+    dict(name='Rainy day', note='Six months, untouched', saved=4150, goal=6000, color='#2B4CFF'),
 ]
 
 RECEIPT = [
@@ -37,7 +37,7 @@ RECEIPT = [
 REVIEWS = [
     dict(name='Femi Adebayo', place='Lagos', figure='+$1,920 saved', color='#36ECDE', ink='#00203F', photo='/img/member-1.jpg',
          quote='Paid for a whole trip home from one pot. The navy card gets a compliment every single time.'),
-    dict(name='Claire Moreau', place='Lyon', figure='+7.1% this year', color='#FF7A6B', ink='#00203F', photo='/img/member-2.jpg',
+    dict(name='Adaeze Cole', place='London', figure='+7.1% this year', color='#FF8CC6', ink='#00203F', photo='/img/member-2.jpg',
          quote='Moved my index fund over for the lower fees and finally stopped checking it every morning.'),
     dict(name='Amara Okoye', place='Accra', figure='+$2,640 saved', color='#FFCB47', ink='#00203F', photo='/img/member-3.jpg',
          quote='Pots that fill themselves. I set three goals in January and hit two of them by June.'),

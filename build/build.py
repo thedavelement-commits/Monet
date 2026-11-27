@@ -49,7 +49,7 @@ def nav(active=''):
 
 
 FOOTER = f'''<footer class="foot" id="footer">
- <div class="liquid" data-liquid='{json.dumps(dict(shape="cycle", deep="#00203F", light="#0C5C9C", left="#36ECDE", right="#FF7A6B", zoom=1.0, ox=1.25, oy=0.25, mox=0.35, moy=-0.55, mzoom=1.75))}'></div>
+ <div class="liquid" data-liquid='{json.dumps(dict(shape="cycle", deep="#00203F", light="#3354FF", left="#36ECDE", right="#FF8CC6", zoom=1.0, ox=1.25, oy=0.25, mox=0.35, moy=-0.55, mzoom=1.75))}'></div>
  <div class="foot-top">
   <h2 class="h2 ap">Let your money<br>take shape.</h2>
   <div class="acts ap" data-d=".1"><a class="btn white" href="/contact">Get Monet</a><a class="btn glass" href="/contact">Download the app</a></div>
@@ -67,7 +67,7 @@ FOOTER = f'''<footer class="foot" id="footer">
 
 
 def page(title, desc, body, active='', scripts='', cls=''):
-    return head(title, desc) + f'<body class="{cls}">\n' + nav(active) + f'<main id="main">\n{body}\n</main>\n' + FOOTER + \
+    return head(title, desc) + f'<body class="{cls}">\n' + nav(active) + f'<main id="main">\n{body}\n</main>\n' + ('' if cls == 'home' else FOOTER) + \
         f'<script src="/main.js" defer></script>\n<script src="/gl.js" defer></script>\n{scripts}</body>\n</html>\n'
 
 
@@ -147,10 +147,9 @@ def home():
  <div class="tiles">{tiles}</div>
 </section>
 
-<div class="stack">
 <section class="cards" id="cards">
  <div class="toss" id="toss" data-cards='{json.dumps(CARDS)}' data-holder="{HOLDER}"><div class="toss-h">Pick a card,<br>any card.</div></div>
- <div class="cards-foot"><p class="ap">Eight finishes, one account. Pick the card that feels like you, then toss it around a little. Swap it any time, free.</p><a class="btn white ap" data-d=".1" href="/contact">Get your card</a></div>
+ <div class="cards-foot"><p>Eight finishes, one account. Pick the card that feels like you, then toss it around a little. Swap it any time, free.</p><a class="btn white" href="/contact">Get your card</a></div>
  <button class="btn glass shuffle" id="shuffle">Shuffle the deck</button>
 </section>
 
@@ -158,9 +157,8 @@ def home():
  {sec_head('Saving you<br>can watch.', 'Give every goal its own pot and watch it fill. Tap one to top it up, scroll fast and see it slosh.', '<div class="acts"><a class="btn dark" href="/contact">Start a pot</a><a class="btn line" href="/journal/the-jar-method">How pots work</a></div>')}
  <div class="potrow ap" data-d=".1" id="pots-row" data-pots='{json.dumps(POTS)}'></div>
 </section>
-</div>
 
-<section class="sec mint roundups">
+<section class="sec cobalt roundups">
  <div class="ru-in">
   <div class="ru-copy"><h2 class="h2 ap">Spend $4.70.<br>Keep $0.30.</h2>
    <p class="ap" data-d=".1">Every card payment rounds up to the next dollar, and the change slides into a pot. You will not notice it. Your trip will.</p>
@@ -185,6 +183,7 @@ def home():
 </section>
 
 {faq_block()}
+<div class="endspace" aria-hidden="true"></div>
 '''
     return page('Monet: Money, held with care', 'One account with a glass card to spend, pots to save and funds to grow.', body, cls='home',
                 scripts='<script src="/toss.js" defer></script>\n<script src="/pots.js" defer></script>\n')
@@ -242,7 +241,7 @@ def about():
  <div class="protect ap" data-d=".15"><div class="pt"><h3>Protection</h3><span class="tag">Always on</span></div><div class="price">$250k<small>protected</small></div><p>Per person, through our partner banks' deposit protection.</p>
   <ul><li>Freeze or unfreeze your card in one tap</li><li>Face or fingerprint on every sign in</li><li>Real humans, seven days a week</li></ul><a class="btn white wide" href="/contact">Contact support</a></div></div>
 </section>
-<section class="sec mint team">
+<section class="sec cobalt team">
  <h2 class="h2 ap">Small team.<br>Big pockets.</h2>
  <div class="stats ap" data-d=".1"><div><b>21,400</b><span>members who check their money less</span></div><div><b>$5.1m</b><span>tucked into pots, one round up at a time</span></div></div>
  <a class="btn dark ap" data-d=".2" href="/pricing">See plans</a>
