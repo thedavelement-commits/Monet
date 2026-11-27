@@ -4,8 +4,8 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* nav + menu */
 const nav = $('#nav'), ns = () => nav.classList.toggle('solid', scrollY > 30); ns(); addEventListener('scroll', ns, { passive: true });
-const menu = $('#menu'); $('#burger').onclick = () => menu.classList.add('open'); $('#close').onclick = () => menu.classList.remove('open');
-$$('#menu a').forEach(a => a.onclick = () => menu.classList.remove('open'));
+const burger = $('#burger'); burger.onclick = () => { const o = nav.classList.toggle('open'); o ? window.__lenis && window.__lenis.stop() : window.__lenis && window.__lenis.start() };
+$$('#menu a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); window.__lenis && window.__lenis.start() }));
 
 /* marquee */
 const mqItems = ['MONET', 'Money, minus the noise', 'MONET', 'Zero monthly fees', 'MONET', 'Money, minus the noise', 'MONET', 'Zero monthly fees'];
@@ -48,13 +48,12 @@ new IntersectionObserver((es, o) => es.forEach(e => { if (!e.isIntersecting) ret
 new IntersectionObserver((es, o) => es.forEach(e => { if (!e.isIntersecting) return; o.disconnect(); $$('.pot .bar i').forEach(b => b.style.width = b.dataset.w + '%');
  const el = $('#bal'), s = performance.now(), from = 7820, to = 8240; const f = n => { const p = Math.min(1, (n - s) / 1800), v = Math.round(from + (to - from) * (1 - Math.pow(1 - p, 4))); el.textContent = v.toLocaleString('en-US'); if (p < 1) requestAnimationFrame(f) }; reduce ? 0 : requestAnimationFrame(f) }), { threshold: .4 }).observe($('#scr'));
 
-/* modals */
-const ov = $('#ov'), mod = $('#mod');
-function open(html) { mod.innerHTML = `<button class="x" aria-label="Close">✕</button>` + html; ov.classList.add('open'); document.body.style.overflow = 'hidden'; window.__lenis&&window.__lenis.stop(); $('.x', mod).onclick = close; const go = $('[data-go]', mod); if (go) go.onclick = () => { close(); menu.classList.remove('open'); document.querySelector(go.dataset.go).scrollIntoView({ behavior: 'smooth' }) } }
-function close() { ov.classList.remove('open'); document.body.style.overflow = ''; window.__lenis&&window.__lenis.start(); }
-ov.onclick = e => { if (e.target === ov) close() }; addEventListener('keydown', e => e.key === 'Escape' && close());
-document.addEventListener('click', e => {
- if (e.target.closest('[data-app]')) { menu.classList.remove('open'); open(`<span class="eb">Get Monet</span><h3>Download Monet.</h3><p>Available on iPhone and Android.</p><div class="stores"><span class="store"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 4.9c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg><span><small>Download on the</small>App Store</span><em>Coming soon</em></span><span class="store"><svg viewBox="0 0 24 24"><path fill="#36ECDE" d="M3.6 2.3 13.4 12l-9.8 9.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1z"/><path fill="#E6E9EC" d="m16.8 8.6-3.4 3.4-9.8-9.7c.2-.1.5-.1.8 0z"/><path fill="#9fe3ff" d="m16.8 15.4-12.4 7c-.3.1-.6.1-.8 0l9.8-9.7z"/><path fill="#5a7a99" d="m20.6 10.7-3.8-2.1-3.4 3.4 3.4 3.4 3.8-2.1c1-.6 1-2 0-2.6z"/></svg><span><small>Get it on</small>Google Play</span><em>Coming soon</em></span></div>`) }
- if (e.target.closest('[data-story]')) { menu.classList.remove('open'); open(`<span class="eb">Our story</span><h3>Money should feel calm.</h3><p>Monet started with a simple frustration: money apps that shout. Red badges, upsells, offers you never asked for.</p><p>We wanted the opposite. An account that tells you exactly what happened, sorts your pay the moment it lands, and stays quiet the rest of the time.</p><button class="btn btn-k" data-go="#money">See how it sorts your money</button>`) }
-});
+/* contact form */
+$$('#topics button').forEach(b => b.onclick = () => $$('#topics button').forEach(x => x.classList.toggle('on', x === b)));
+const cf = $('#cbox form');
+if (cf) cf.onsubmit = e => { e.preventDefault(); const f = new FormData(cf), err = $('.err', cf);
+ if (!f.get('n').trim()) return err.textContent = 'Please tell us your name.';
+ if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.get('e').trim())) return err.textContent = 'Please use a valid email address.';
+ if (!f.get('m').trim()) return err.textContent = 'Please write a short message.';
+ err.textContent = ''; $('#cbox').classList.add('sent'); window.__lenis && window.__lenis.resize() };
 })();

@@ -14,6 +14,7 @@
 <link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/pages.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -26,18 +27,13 @@
 
 <header class="nav" id="nav">
  <div class="wrap">
-  <a href="#top" class="logo" aria-label="Monet home"><svg><use href="#mark"/></svg>MONET</a>
-  <nav class="links"><a href="#about">ABOUT</a><a href="#money">YOUR MONEY</a><a href="#start">START</a><a href="#roadmap">ROADMAP</a><a href="#community">COMMUNITY</a></nav>
-  <button class="btn btn-m" data-app>Get Monet <svg><use href="#ne"/></svg></button>
-  <button class="burger" id="burger" aria-label="Menu"><i></i></button>
+  <a href="/" class="logo" aria-label="Monet home"><svg><use href="#mark"/></svg>MONET</a>
+  <nav class="links"><a href="/#about">ABOUT</a><a href="/#money">YOUR MONEY</a><a href="/#start">START</a><a href="/#roadmap">ROADMAP</a><a href="/#community">COMMUNITY</a></nav>
+  <a class="btn btn-m" href="/contact">Get Monet <svg><use href="#ne"/></svg></a>
+  <button class="burger" id="burger" aria-label="Menu"><i></i><i></i><i></i></button>
  </div>
+ <div class="menu" id="menu"><a href="/#about">ABOUT</a><a href="/#money">YOUR MONEY</a><a href="/#start">START</a><a href="/#roadmap">ROADMAP</a><a href="/#community">COMMUNITY</a><a href="/contact" class="btn btn-m">Get Monet <svg><use href="#ne"/></svg></a></div>
 </header>
-<div class="menu" id="menu">
- <div class="top"><span class="logo"><svg><use href="#mark"/></svg>MONET</span><button class="x" id="close" aria-label="Close menu">✕</button></div>
- <a class="l" href="#about">About</a><a class="l" href="#money">Your money</a><a class="l" href="#start">Start</a><a class="l" href="#roadmap">Roadmap</a><a class="l" href="#community">Community</a>
- <button class="btn btn-k" data-app>Get Monet <svg><use href="#ne"/></svg></button>
-</div>
-
 <main id="top">
 <section class="hero">
  <div class="glow"></div>
@@ -50,7 +46,7 @@
    <div class="mcard" aria-hidden="true"><div class="row"><span class="chip"></span><svg><use href="#mark"/></svg></div><div class="num">5412 •••• •••• 2026</div><div class="bot"><span>Member since<br>2026</span><b>monet</b></div></div>
   </div>
   <p class="tag">The calmest money app you will ever open. No hidden fees, no upsells, just your money doing exactly what you tell it to.</p>
-  <div class="ctas"><button class="btn btn-m" data-app>Get the app <svg><use href="#ne"/></svg></button><a class="btn btn-o" href="#money">See how it works</a></div>
+  <div class="stores-row"><a class="store" href="/contact" aria-label="App Store, coming soon"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 4.9c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg><span><small>Coming soon on the</small>App Store</span></a><a class="store" href="/contact" aria-label="Google Play, coming soon"><svg viewBox="0 0 24 24"><path fill="#36ECDE" d="M3.6 2.3 13.4 12l-9.8 9.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1z"/><path fill="#E6E9EC" d="m16.8 8.6-3.4 3.4-9.8-9.7c.2-.1.5-.1.8 0z"/><path fill="#9fe3ff" d="m16.8 15.4-12.4 7c-.3.1-.6.1-.8 0l9.8-9.7z"/><path fill="#5a7a99" d="m20.6 10.7-3.8-2.1-3.4 3.4 3.4 3.4 3.8-2.1c1-.6 1-2 0-2.6z"/></svg><span><small>Coming soon on</small>Google Play</span></a></div>
   <div class="tiles">
    <div class="tile"><b data-od="$2.4B"></b><span>MOVED BY MEMBERS</span></div>
    <div class="tile"><b data-od="410K"></b><span>MEMBERS</span></div>
@@ -69,7 +65,7 @@
    <h2 class="h2 fx reveal" style="margin-top:22px">Not a bank. A better habit with a card.</h2>
    <p class="reveal">Monet gives you a spending account, savings pots and a card that tells you the truth. Every fee is zero or written in plain words, and every alert lands the second money moves.</p>
    <div class="chips reveal"><span>NO MONTHLY FEE</span><span>INSTANT ALERTS</span><span>FREEZE IN ONE TAP</span><span>SAVINGS POTS</span></div>
-   <button class="btn btn-k reveal" data-story>Read our story <svg><use href="#ne"/></svg></button>
+   <a class="btn btn-k reveal" href="/contact">Talk to us <svg><use href="#ne"/></svg></a>
   </div>
   <div class="frame reveal">
    <span class="lbl">MEET MONET · YOUR MONEY, CALMLY</span>
@@ -145,9 +141,9 @@
   <span class="eb reveal">Community</span>
   <h2 class="fx reveal" style="font-size:clamp(44px,5.6vw,64px);line-height:.98;margin:56px 0 50px;text-align:center">The crowd is<br>getting bigger.</h2>
   <div class="soc3">
-   <div class="sc reveal"><div class="top"><span class="ic"><svg><use href="#xi"/></svg></span><svg width="14" height="14"><use href="#ne"/></svg></div><b class="hl" data-od="86K"></b><small>X · @MONETMONEY</small></div>
-   <div class="sc reveal"><div class="top"><span class="ic"><svg><use href="#ig"/></svg></span><svg width="14" height="14"><use href="#ne"/></svg></div><b data-od="124K"></b><small>INSTAGRAM · @MONET.APP</small></div>
-   <div class="sc reveal"><div class="top"><span class="ic"><svg><use href="#tg"/></svg></span><svg width="14" height="14"><use href="#ne"/></svg></div><b class="hl" data-od="32K"></b><small>MEMBER CLUB · MONET CIRCLE</small></div>
+   <a class="sc reveal" href="https://x.com" target="_blank" rel="noopener"><div class="top"><span class="ic"><svg><use href="#xi"/></svg></span><svg width="14" height="14"><use href="#ne"/></svg></div><b class="hl" data-od="86K"></b><small>X · @MONETMONEY</small></a>
+   <a class="sc reveal" href="https://instagram.com" target="_blank" rel="noopener"><div class="top"><span class="ic"><svg><use href="#ig"/></svg></span><svg width="14" height="14"><use href="#ne"/></svg></div><b data-od="124K"></b><small>INSTAGRAM · @MONET.APP</small></a>
+   <a class="sc reveal" href="https://t.me" target="_blank" rel="noopener"><div class="top"><span class="ic"><svg><use href="#tg"/></svg></span><svg width="14" height="14"><use href="#ne"/></svg></div><b class="hl" data-od="32K"></b><small>MEMBER CLUB · MONET CIRCLE</small></a>
   </div>
   <div class="soc3" style="margin-top:14px">
    <div class="rv reveal"><div class="who"><i style="background:#36ECDE">A</i><div><b>Amara N.</b><small>@AMARASAVES</small></div></div><p>Opened it for the card, stayed for the pots. I finally have a holiday fund that I do not touch.</p></div>
@@ -162,7 +158,7 @@
   <div class="ctab reveal">
    <span class="eb">JOIN MONET</span>
    <h2>Get<br>Monet.</h2>
-   <div class="ctas"><button class="btn btn-m" data-app>Get the app now <svg><use href="#ne"/></svg></button><button class="btn btn-l" data-story>Read our story <svg><use href="#ne"/></svg></button></div>
+   <div class="ctas"><a class="btn btn-m" href="/contact">Get Monet now <svg><use href="#ne"/></svg></a><a class="btn btn-l" href="/contact">Contact us <svg><use href="#ne"/></svg></a></div>
    <div class="mcard" aria-hidden="true"><div class="row"><span class="chip"></span><svg><use href="#mark"/></svg></div><div class="num">5412 •••• •••• 2026</div><div class="bot"><span>Member since<br>2026</span><b>monet</b></div></div>
   </div>
   <div class="ft"><span class="logo"><svg><use href="#mark"/></svg>MONET</span><p>Spending, saving and sending in one calm app. Designed by <a href="https://elementa-studio.vercel.app" target="_blank" rel="noopener">Elementa Studio</a>.</p><span>© 2026 MONET</span></div>
@@ -170,8 +166,6 @@
  </div>
 </section>
 </main>
-
-<div class="ov" id="ov"><div class="mod" id="mod" role="dialog" aria-modal="true"></div></div>
 <script src="/lenis.min.js"></script>
 <script src="/smooth.js"></script>
 <script src="/main.js"></script>
