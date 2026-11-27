@@ -5,6 +5,7 @@ NE = '<svg><use href="#ne"/></svg>'
 STORES = '''<div class="stores-row"><a class="store" href="/contact" aria-label="App Store, coming soon"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 4.9c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg><span><small>Coming soon on the</small>App Store</span></a><a class="store" href="/contact" aria-label="Google Play, coming soon"><svg viewBox="0 0 24 24"><path fill="#36ECDE" d="M3.6 2.3 13.4 12l-9.8 9.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1z"/><path fill="#E6E9EC" d="m16.8 8.6-3.4 3.4-9.8-9.7c.2-.1.5-.1.8 0z"/><path fill="#9fe3ff" d="m16.8 15.4-12.4 7c-.3.1-.6.1-.8 0l9.8-9.7z"/><path fill="#5a7a99" d="m20.6 10.7-3.8-2.1-3.4 3.4 3.4 3.4 3.8-2.1c1-.6 1-2 0-2.6z"/></svg><span><small>Coming soon on</small>Google Play</span></a></div>'''
 
 head = s[:s.index('<header class="nav"')]
+
 head = head.replace('<link rel="stylesheet" href="/style.css">', '<link rel="stylesheet" href="/style.css">\n<link rel="stylesheet" href="/pages.css">')
 LINKS = [('ABOUT', '/#about'), ('YOUR MONEY', '/#money'), ('START', '/#start'), ('ROADMAP', '/#roadmap'), ('COMMUNITY', '/#community')]
 NAV = f'''<header class="nav" id="nav">
@@ -14,11 +15,12 @@ NAV = f'''<header class="nav" id="nav">
   <a class="btn btn-m" href="/contact">Get Monet {NE}</a>
   <button class="burger" id="burger" aria-label="Menu"><i></i><i></i><i></i></button>
  </div>
- <div class="menu" id="menu">{''.join(f'<a href="{u}">{t}</a>' for t,u in LINKS)}<a href="/contact" class="btn btn-m">Get Monet {NE}</a></div>
+ <div class="menu" id="menu">{''.join(f'<a href="{u}">{t}</a>' for t,u in LINKS)}<a href="/contact" class="btn btn-m">Get Monet {NE}</a>{STORES.replace('stores-row','stores-row mstores')}</div>
 </header>
 '''
 main = s[s.index('<main id="top">'):s.index('</main>') + 7]
-main = main.replace(f'<div class="ctas"><button class="btn btn-m" data-app>Get the app {NE}</button><a class="btn btn-o" href="#money">See how it works</a></div>', STORES)
+main = main.replace(f'<div class="ctas"><button class="btn btn-m" data-app>Get the app {NE}</button><a class="btn btn-o" href="#money">See how it works</a></div>', f'<div class="ctas"><a class="btn btn-m" href="/contact">Get the app {NE}</a><a class="btn btn-o" href="/#money">See how it works</a></div>')
+main = main.replace('<div class="giant" id="giant"', STORES.replace('stores-row','stores-row fstores') + '\n  <div class="giant" id="giant"')
 main = main.replace(f'<button class="btn btn-k reveal" data-story>Read our story {NE}</button>', f'<a class="btn btn-k reveal" href="/contact">Talk to us {NE}</a>')
 main = main.replace(f'<div class="ctas"><button class="btn btn-m" data-app>Get the app now {NE}</button><button class="btn btn-l" data-story>Read our story {NE}</button></div>', f'<div class="ctas"><a class="btn btn-m" href="/contact">Get Monet now {NE}</a><a class="btn btn-l" href="/contact">Contact us {NE}</a></div>')
 for h, u in [('X · @MONETMONEY', 'https://x.com'), ('INSTAGRAM · @MONET.APP', 'https://instagram.com'), ('MEMBER CLUB · MONET CIRCLE', 'https://t.me')]:

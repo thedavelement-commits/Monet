@@ -67,3 +67,8 @@
  .hello{font-size:30vw}
  .stores-row .store{flex:1 1 100%;justify-content:center}
 }
+.fstores{justify-content:center;margin:10px 0 0}
+.fstores .store{background:var(--ink);border-color:var(--ink)}
+.mstores{display:none}
+@media (max-width:980px){.mstores{display:flex;margin-top:16px;width:100%;max-width:360px;flex-wrap:nowrap;opacity:0;transition:opacity .35s .2s}.nav.open .mstores{opacity:1}.mstores .store{flex:1;padding:8px 10px;gap:8px}.mstores .store span{font-size:15px}.mstores .store small{font-size:8.5px}.menu .mstores a{opacity:1;transform:none;padding:8px 10px;font-family:inherit;letter-spacing:0}}
+@media (max-width:600px){.fstores .store{flex:1 1 100%}}
