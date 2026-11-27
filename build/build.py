@@ -4,7 +4,7 @@ from data import *
 B = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(B)
 E = html.escape
 
-MARK = '''<svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="10" width="11" height="32" rx="5.5" fill="currentColor"/><rect x="30" y="10" width="11" height="32" rx="5.5" fill="currentColor"/><circle cx="24" cy="17" r="11" fill="#36ECDE"/><g clip-path="url(#mk)"><rect x="7" y="10" width="11" height="32" rx="5.5" fill="#B4FFF7"/><rect x="30" y="10" width="11" height="32" rx="5.5" fill="#B4FFF7"/></g><defs><clipPath id="mk"><circle cx="24" cy="17" r="11"/></clipPath></defs></svg>'''
+MARK = '''<svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><defs><mask id="mk" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff"/><circle cx="50" cy="37" r="21.4" fill="#000"/></mask></defs><path class="mstroke" mask="url(#mk)" d="M13 88 V36 L50 73 L87 36 V88" fill="none" stroke="currentColor" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"/><circle class="coin" cx="50" cy="37" r="16" fill="#36ECDE"/></svg>'''
 
 ICONS = {
     'ig': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
@@ -305,5 +305,5 @@ for p in POSTS:
 w('about.html', about())
 w('contact.html', contact())
 w('404.html', notfound())
-w('favicon.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="11" fill="#00203F"/>' + MARK.split('aria-hidden="true">')[1].replace('</svg>', '').replace('currentColor', '#fff') + '</svg>')
+w('favicon.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#00203F"/><g transform="translate(14 13) scale(.72)">' + MARK.split('aria-hidden="true">')[1].replace('</svg>', '').replace('currentColor', '#fff') + '</g></svg>')
 print('built')

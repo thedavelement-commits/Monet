@@ -35,7 +35,7 @@ main{position:relative;z-index:1;background:var(--page)}
 .nav>*{pointer-events:auto}
 .pill{display:flex;align-items:center;height:44px;border-radius:999px;background:rgba(6,16,34,.42);color:#fff;-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
 .logo{gap:6px;padding:0 16px 0 10px;font-weight:600;font-size:19px;letter-spacing:-.06em}
-.logo .mark{width:26px;height:26px;color:#fff}
+.logo .mark{width:24px;height:24px;color:#fff}
 .links{position:absolute;left:50%;transform:translateX(-50%);padding:0 6px}
 .links a{padding:0 12px;height:100%;display:flex;align-items:center;font-size:14px;opacity:.72;transition:opacity .3s}
 .links a:hover,.links a.on{opacity:1}
@@ -63,11 +63,10 @@ main{position:relative;z-index:1;background:var(--page)}
 .il.front{background:var(--navy);display:grid;place-items:center;animation:ilift 1s cubic-bezier(.76,0,.24,1) 2s forwards}
 .stage{display:flex;align-items:center;gap:.16em;font-size:clamp(56px,11vw,172px);line-height:1;letter-spacing:-.065em;font-weight:500;color:#fff;animation:iout .7s cubic-bezier(.76,0,.24,1) 1.85s forwards}
 .imark{width:.66em;height:.66em;flex:none;overflow:visible;color:#fff}
-.imark rect{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);animation:ipop .9s var(--e) .1s forwards}
-.imark rect+rect{animation-delay:.18s}
-.imark circle{transform-box:fill-box;transform-origin:50% 50%;transform:translate(0,-60%) scale(0);animation:ipop 1.05s cubic-bezier(.34,1.45,.5,1) .38s forwards}
-.imark g{opacity:0;animation:ifade .5s ease .95s forwards}
-.imark g rect{transform:none;animation:none}
+.imark .mstroke{stroke-dasharray:230;stroke-dashoffset:230;animation:idraw 1s cubic-bezier(.65,0,.35,1) .1s forwards}
+.imark .coin{transform-box:fill-box;transform-origin:50% 50%;transform:translateY(-160%) scale(.5);opacity:0;animation:icoin 1s cubic-bezier(.34,1.45,.5,1) .6s forwards}
+@keyframes idraw{to{stroke-dashoffset:0}}
+@keyframes icoin{0%{opacity:0}30%{opacity:1}100%{opacity:1;transform:none}}
 .iw{display:flex;overflow:hidden;padding:.08em .02em .16em;margin:-.08em 0 -.16em}
 .iw span{display:inline-block;transform:translateY(115%) rotate(6deg);transform-origin:0 100%;animation:ipop .95s var(--e) forwards}
 .icap{position:absolute;left:clamp(20px,3vw,40px);bottom:clamp(22px,4vh,40px);font-size:14px;color:#fff;opacity:0;animation:ifade6 .8s ease .6s forwards}
@@ -117,7 +116,7 @@ main{position:relative;z-index:1;background:var(--page)}
 .cobalt .stats b{color:var(--mint)}
 .cobalt .ru-copy>p{opacity:.85}
 .cobalt .btn.dark{background:#fff;color:var(--navy)}
-.home main{background:transparent}
+.home main{background:transparent;z-index:auto}
 .endspace{height:100vh;height:100svh;min-height:720px}
 .shead{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:72px}
 .sside{width:300px;flex:none;padding-bottom:8px}
