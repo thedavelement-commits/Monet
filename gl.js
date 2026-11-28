@@ -151,7 +151,7 @@ void main(){
     };
 
     // object rest in photo pixels (1536 x 1024)
-    const REST = { x: 773.5, y: 788, unit: 84 };
+    const REST = { x: 772.6, y: 784, unit: 130 };
     const order = [1, 0, 2];
     const st = { shape: 1, last: 0, user: false };
     const W = [0, 1, 0];
@@ -196,7 +196,7 @@ void main(){
     const startIntro = () => { if (!introAt) introAt = performance.now(); };
     Promise.all([load('/img/hero.jpg'), load('/img/hero-mask.png'), document.fonts ? document.fonts.ready : 0]).then(([ph, mk]) => {
       if (!ph) return;
-      gl.activeTexture(gl.TEXTURE0); const tp = tex(ph, true, gl.CLAMP_TO_EDGE);
+      gl.activeTexture(gl.TEXTURE0); const tp = tex(ph, true, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.MIRRORED_REPEAT);
       gl.activeTexture(gl.TEXTURE1); const tm = tex(mk || ph, false, gl.CLAMP_TO_EDGE);
       gl.activeTexture(gl.TEXTURE2); const te = tex(etch(), true, gl.CLAMP_TO_EDGE);
       gl.useProgram(P.p); gl.uniform1i(U.uPhoto, 0); gl.uniform1i(U.uMask, 1); gl.uniform1i(U.uEtch, 2);

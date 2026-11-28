@@ -41,11 +41,9 @@
       Object.assign(img.style, { width: r.w + 'px', height: r.h + 'px', top: r.y + 'px' });
     };
     window.__heroRect = (W, H) => {
-      const a = W / H; let h, y;
-      const HF = .776;
-      if (a < .9) { h = Math.max(W * 1.75, H * .62); y = H * .74 - h * HF; }
-      else { h = Math.max(H * 1.02, W / 1.5); y = H * .8 - h * HF; }
-      if (y + h < H) y = H - h;
+      const a = W / H, TOP = .121, HANDS = .8238, FIGW = .3773; let h, y;
+      if (a < .9) { h = W / FIGW / 1.5; y = H * .36 - h * .368; }
+      else { h = H * 1.03; y = H * .8 - h * HANDS; }
       const w = h * 1.5; return { x: (W - w) / 2, y, w, h };
     };
     place(); new ResizeObserver(place).observe(hero);
